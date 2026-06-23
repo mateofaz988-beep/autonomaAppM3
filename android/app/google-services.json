@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "817926130254",
+    "firebase_url": "https://agendapersonal-46168-default-rtdb.firebaseio.com",
+    "project_id": "agendapersonal-46168",
+    "storage_bucket": "agendapersonal-46168.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:817926130254:android:c5056082a1d20b5c72111f",
+        "android_client_info": {
+          "package_name": "com.example.app_12"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBTPf7KJaa-o0rCzo5AFDdYKRg6DSAIRXg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
