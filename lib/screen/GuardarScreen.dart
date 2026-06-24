@@ -1,4 +1,4 @@
-import 'package:firebase_database/firebase_database.dart';
+import 'package:app_12/main.dart';
 import 'package:flutter/material.dart';
 
 class Guardarscreen extends StatelessWidget {
@@ -6,42 +6,59 @@ class Guardarscreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(), body: formulario(context));
+    return Scaffold(
+      appBar: AppBar(title: const Text("Guardar")),
+      body: Center(
+        child: SingleChildScrollView(
+          child: Container(width: 300, child: formulario(context)),
+        ),
+      ),
+    );
   }
 }
 
-Widget formulario(context) {
+Widget formulario(BuildContext context) {
   TextEditingController placa = TextEditingController();
   TextEditingController marca = TextEditingController();
   TextEditingController precio = TextEditingController();
 
-  return (Center(
-    child: Container(
-      width: 350,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(controller: placa),
-          TextField(controller: marca),
-          TextField(controller: precio),
-
-          ElevatedButton(
-            onPressed: () => guardar(context, placa, marca, precio),
-            child: Text("Guardar"),
-          ),
-
-          OutlinedButton(
-            onPressed: () => Navigator.pushNamed(context, "/leer"),
-            child: Text("Leer"),
-          ), 
-        ],
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      const SizedBox(height: 15),
+      TextField(
+        controller: placa,
+        decoration: const InputDecoration(hintText: "Placa"),
       ),
-    ),
-  ));
+      const SizedBox(height: 15),
+      TextField(
+        controller: marca,
+        decoration: const InputDecoration(hintText: "Marca"),
+      ),
+      const SizedBox(height: 15),
+      TextField(
+        controller: precio,
+        decoration: const InputDecoration(hintText: "Precio"),
+      ),
+      const SizedBox(height: 20),
+      FilledButton.icon(
+        onPressed: () => guardar(placa, marca, precio),
+        label: const Text("Guardar"),
+        icon: const Icon(Icons.save),
+      ),
+
+      FilledButton(
+        onPressed: () => Navigator.pushNamed(context, "/leer"),
+        child: Text("Leer"),
+      ), // FilledButton
+    ],
+  );
 }
 
-Future<void> guardar(context, marca, placa, precio) async {
-  DatabaseReference ref = FirebaseDatabase.instance.ref("autos/${placa.text}");
-
-  await ref.set({"marca": marca.text, "precio": double.parse(precio.text)});
+Future<void> guardar(placa, marca, precio) async {
+  await supabase.from('autos').insert({
+    'placa': placa.text,
+    'marca': marca.text,
+    'precio': double.parse(precio.text),
+  });
 }

@@ -1,38 +1,36 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:app_12/main.dart';
 import 'package:flutter/material.dart';
- 
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 class Registroscreen extends StatelessWidget {
   const Registroscreen({super.key});
- 
+
   @override
   Widget build(BuildContext context) {
-    // IMPORTANTE: Los controladores se quedan aquí para que no se reinicien al escribir
-    TextEditingController correo = TextEditingController();
-    TextEditingController contrasenia = TextEditingController();
-    TextEditingController nick = TextEditingController();
-    TextEditingController edad = TextEditingController();
- 
     return Scaffold(
       appBar: AppBar(title: const Text("Registro")),
       body: Center(
         child: SingleChildScrollView(
-          child: Container(
-            width: 300,           child: formulario(context, correo, contrasenia, nick, edad),
-          ),
+          // Agregado para que no haya error de pantalla al abrir el teclado
+          child: Container(width: 300, child: formulario(context)),
         ),
       ),
     );
   }
 }
- 
- 
-Widget formulario(BuildContext context, TextEditingController correo, TextEditingController contrasenia, TextEditingController nick, TextEditingController edad) {
+
+Widget formulario(BuildContext context) {
+  TextEditingController correo = TextEditingController();
+  TextEditingController contrasenia = TextEditingController();
+  TextEditingController nick = TextEditingController();
+  TextEditingController edad = TextEditingController();
+
   return Column(
     mainAxisSize: MainAxisSize.min,
     children: [
       Image.asset(
         'assets/icons/img1.png',
-        height: 120,
+        height: 120, // Agregamos la imagen aquí
       ),
       const SizedBox(height: 20),
       TextField(
@@ -58,7 +56,6 @@ Widget formulario(BuildContext context, TextEditingController correo, TextEditin
       ),
       const SizedBox(height: 20),
       FilledButton.icon(
-        // CORRECCIÓN: Ahora el botón ejecuta tu función de registro
         onPressed: () => registro(context, correo, contrasenia),
         label: const Text("Registrarse"),
         icon: const Icon(Icons.save),
@@ -66,32 +63,13 @@ Widget formulario(BuildContext context, TextEditingController correo, TextEditin
     ],
   );
 }
- 
- 
-Future<void> registro(BuildContext context, TextEditingController correo, TextEditingController contrasenia) async {
-  try {
-    final credential = await FirebaseAuth.instance.createUserWithEmailAndPassword(
-      email: correo.text,
-      password: contrasenia.text,
-    );
- 
- 
-    if (context.mounted) {
-      Navigator.pushNamed(context, "/guardar");
-    }
-  } on FirebaseAuthException catch (e) {
-    if (e.code == 'weak-password') {
-      print('The password provided is too weak.');
-    } else if (e.code == 'email-already-in-use') {
-      print('The account already exists for that email.');
- 
-      showDialog(context: context, builder: (context) =>
-      AlertDialog(
-        title: Text("ERROR"),
-        content: Text("El correo ya está en uso"),
-      ),);
-    }
-  } catch (e) {
-    print(e);
-  }
+
+Future<void> registro( context, correo, contrasenia) async {
+  final AuthResponse res = await supabase.auth.signUp(
+    email: correo.text,
+    password: contrasenia.text,
+  );
+  final Session? session = res.session;
+  final User? user = res.user;
+  Navigator.pushNamed(context, "/login");
 }

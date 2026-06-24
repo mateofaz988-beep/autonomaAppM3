@@ -1,5 +1,6 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:app_12/main.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
  
 class Loginscreen extends StatelessWidget {
   const Loginscreen({super.key});
@@ -45,25 +46,12 @@ Widget formulario(BuildContext context) {
 }
  
 Future<void> login(context, correo, contrasenia) async {
-  try {
-  final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
-    email: correo.text,
-    password: contrasenia.text
-  );
-    Navigator.pushNamed(context, "/guardar");
-   
-} on FirebaseAuthException catch (e) {
-  if (e.code == 'user-not-found') {
-    print('No user found for that email.');
-  } else if (e.code == 'wrong-password') {
-    print('Wrong password provided for that user.');
+  final AuthResponse res = await supabase.auth.signInWithPassword(
+  email: correo.text,
+  password: contrasenia.text,
+);
+final Session? session = res.session;
+final User? user = res.user;
  
-  }else{
-    showDialog(context: context, builder: (context) =>
-      AlertDialog(
-        title: Text("ERROR"),
-        content: Text("El correo ya está en uso"),
-      ),);
-  }
-}
+Navigator.pushNamed(context, "/guardar");
 }
