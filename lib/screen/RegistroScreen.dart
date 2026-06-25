@@ -11,7 +11,7 @@ class Registroscreen extends StatelessWidget {
       appBar: AppBar(title: const Text("Registro")),
       body: Center(
         child: SingleChildScrollView(
-          // Agregado para que no haya error de pantalla al abrir el teclado
+          
           child: Container(width: 300, child: formulario(context)),
         ),
       ),

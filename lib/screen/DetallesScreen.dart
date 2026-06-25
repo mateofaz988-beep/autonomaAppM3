@@ -9,8 +9,8 @@ class Detallesscreen extends StatelessWidget {
       body: Center(
         child: Container(
           width: 300,
-        ), // Container
-      ), // Center
-    ); // Scaffold
+        ),
+      ), 
+    ); 
   }
 }

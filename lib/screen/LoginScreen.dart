@@ -9,9 +9,9 @@ class Loginscreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: Container( // Corregido: era child, no widthFactor
+        child: Container( 
           width: 300,
-          child: formulario(context), // Se pasa el context para la navegación
+          child: formulario(context), 
         ),
       ),
     );
@@ -26,12 +26,12 @@ Widget formulario(BuildContext context) {
     mainAxisSize: MainAxisSize.min,
     children: [
       TextField(
-        controller: correo, // Controladores asignados
+        controller: correo, 
         decoration: const InputDecoration(hintText: "Correo"),
       ),
       const SizedBox(height: 15),
       TextField(
-        controller: contrasenia, // Controladores asignados
+        controller: contrasenia, 
         obscureText: true,
         decoration: const InputDecoration(hintText: "Contraseña"),
       ),
